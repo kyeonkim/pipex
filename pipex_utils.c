@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/30 15:39:27 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/01/30 16:03:50 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/01/30 18:21:07 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex.h"
@@ -39,14 +39,14 @@ char	**ft_find_path(char *envp[])
 	path = NULL;
 	while (envp[i])
 	{
-		if (!ft_strncmp(envp[i], "PATH", 4))
+		if (!ft_strncmp(envp[i], "PATH=", 5))
 			path = ft_split(ft_strchr(envp[i], '/'), ':');
 		i++;
 	}
 	return (path);
 }
 
-char	*ft_find_access_file(char **path, char *file)
+char	*ft_find_file(char **path, char *file)
 {
 	char	*filepath;
 	int		i;
@@ -62,34 +62,17 @@ char	*ft_find_access_file(char **path, char *file)
 	return (NULL);
 }
 
-void	ft_execute_child(int filedes[], char **path, char *command)
+char	**ft_get_cmd(char *cmd)
 {
-	char	**cmd;
+	char	**s_cmd;
 
-	dup2(filedes[OUT], STDOUT_FILENO);
-	close(filedes[IN]);
-	close(filedes[OUT]);
-	cmd = ft_split(command, ' ');
-	cmd = ft_add_null_cmd(cmd);
-	if (execve(ft_find_access_file(path, cmd[0]), cmd, NULL) == -1)
-	{
-		ft_printf("execve error: %s\n", strerror(errno));
-		exit(1);
-	}
+	s_cmd = ft_add_null_cmd(ft_split(cmd, ' '));
+	return (s_cmd);
 }
 
-void	ft_execute_parent(int filedes[], char **path, char *command, int fd)
+void	ft_execve(char *filepath, char *argv[], char *envp[])
 {
-	char	**cmd;
-
-	dup2(filedes[IN], STDIN_FILENO);
-	dup2(fd, STDOUT_FILENO);
-	close(filedes[IN]);
-	close(filedes[OUT]);
-	close(fd);
-	cmd = ft_split(command, ' ');
-	cmd = ft_add_null_cmd(cmd);
-	if (execve(ft_find_access_file(path, cmd[0]), cmd, NULL) == -1)
+	if (execve(filepath, argv, envp) == -1)
 	{
 		ft_printf("execve error: %s\n", strerror(errno));
 		exit(1);

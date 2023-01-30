@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/30 15:03:53 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/01/30 15:43:25 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/01/30 17:51:42 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef PIPEX_H
@@ -23,7 +23,7 @@
 
 char	**ft_add_null_cmd(char **cmd);
 char	**ft_find_path(char *envp[]);
-char	*ft_find_access_file(char **path, char *file);
-void	ft_execute_child(int filedes[], char **path, char *command);
-void	ft_execute_parent(int filedes[], char **path, char *command, int fd);
+char	*ft_find_file(char **path, char *file);
+char	**ft_get_cmd(char *cmd);
+void	ft_execve(char *filepath, char *argv[], char *envp[]);
 #endif
