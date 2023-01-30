@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/30 15:39:27 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/01/30 15:45:21 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/01/30 16:03:50 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex.h"
@@ -73,7 +73,7 @@ void	ft_execute_child(int filedes[], char **path, char *command)
 	cmd = ft_add_null_cmd(cmd);
 	if (execve(ft_find_access_file(path, cmd[0]), cmd, NULL) == -1)
 	{
-		printf("execve error: %s\n", strerror(errno));
+		ft_printf("execve error: %s\n", strerror(errno));
 		exit(1);
 	}
 }
@@ -91,7 +91,7 @@ void	ft_execute_parent(int filedes[], char **path, char *command, int fd)
 	cmd = ft_add_null_cmd(cmd);
 	if (execve(ft_find_access_file(path, cmd[0]), cmd, NULL) == -1)
 	{
-		printf("execve error: %s\n", strerror(errno));
+		ft_printf("execve error: %s\n", strerror(errno));
 		exit(1);
 	}
 }
