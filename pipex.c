@@ -6,14 +6,11 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/25 20:03:24 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/01/30 15:44:32 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/01/30 15:52:14 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex.h"
-// 목표 1 : <infile grep a1  >>> 01/26 완료.
-// 목표 2 : pipe 를 이용하여 결과값을 자식 프로세스로 전달 >>> 01/29 완료.
-// 목표 3 : <infile grep a1 | wc -l >>> 01/29 완료.
-// 목표 4 : 코드 리펙토링 >>> 현재
+
 int	main(int argc, char *argv[], char *envp[])
 {
 	char	**path;
