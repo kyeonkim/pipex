@@ -70,11 +70,19 @@ char	**ft_get_cmd(char *cmd)
 	return (s_cmd);
 }
 
-void	ft_execve(char *filepath, char *argv[], char *envp[])
+int	ft_execve(char *filepath, char *argv[], char *envp[])
 {
 	if (execve(filepath, argv, envp) == -1)
 	{
-		ft_printf("execve error: %s\n", strerror(errno));
-		exit(1);
+		if (errno == 14)
+		{
+			write(2, argv[0], ft_strlen(argv[0]));
+			write(2, " : command not found", 20);
+			write(2, "\n", 1);
+		}
+		else
+			perror(NULL);
+		exit(errno);
 	}
+	exit(EXIT_FAILURE);
 }

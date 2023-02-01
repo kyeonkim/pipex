@@ -17,6 +17,7 @@
 # include <sys/errno.h>
 # include <string.h>
 # include <stdlib.h>
+# include <sys/wait.h>
 # include "libft/libft.h"
 # define IN 0
 # define OUT 1
@@ -25,5 +26,5 @@ char	**ft_add_null_cmd(char **cmd);
 char	**ft_find_path(char *envp[]);
 char	*ft_find_file(char **path, char *file);
 char	**ft_get_cmd(char *cmd);
-void	ft_execve(char *filepath, char *argv[], char *envp[]);
+int	ft_execve(char *filepath, char *argv[], char *envp[]);
 #endif

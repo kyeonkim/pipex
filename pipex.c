@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 #include "pipex.h"
 
-static void	ft_child(int filedes[], char *command, char *envp[])
+static int	ft_child(int filedes[], char *command, char *envp[])
 {
 	char	**cmd;
 
@@ -19,10 +19,10 @@ static void	ft_child(int filedes[], char *command, char *envp[])
 	close(filedes[IN]);
 	close(filedes[OUT]);
 	cmd = ft_get_cmd(command);
-	ft_execve(ft_find_file(ft_find_path(envp), cmd[0]), cmd, envp);
+	return (ft_execve(ft_find_file(ft_find_path(envp), cmd[0]), cmd, envp));
 }
 
-static void	ft_parent(int filedes[], char *command, char *envp[], int out_fd)
+static int	ft_parent(int filedes[], char *command, char *envp[], int out_fd)
 {
 	char	**cmd;
 
@@ -32,10 +32,10 @@ static void	ft_parent(int filedes[], char *command, char *envp[], int out_fd)
 	close(filedes[OUT]);
 	close(out_fd);
 	cmd = ft_get_cmd(command);
-	ft_execve(ft_find_file(ft_find_path(envp), cmd[0]), cmd, envp);
+	return (ft_execve(ft_find_file(ft_find_path(envp), cmd[0]), cmd, envp));
 }
 
-static void	pipex(char *argv[], char *envp[], int in_fd, int out_fd)
+static int	pipex(char *argv[], char *envp[], int in_fd, int out_fd)
 {
 	int		filedes[2];
 	pid_t	childpid;
@@ -45,22 +45,38 @@ static void	pipex(char *argv[], char *envp[], int in_fd, int out_fd)
 	pipe(filedes);
 	childpid = fork();
 	if (childpid == 0)
-		ft_child(filedes, argv[2], envp);
+		return (ft_child(filedes, argv[2], envp));
 	else
 	{
 		wait(0);
-		ft_parent(filedes, argv[3], envp, out_fd);
+		return (ft_parent(filedes, argv[3], envp, out_fd));
 	}
+}
+
+static int	ft_print_err(const char *str, int errnum)
+{
+	perror(str);
+	exit(errnum);
 }
 
 int	main(int argc, char *argv[], char *envp[])
 {
 	int		infile_fd;
 	int		outfile_fd;
+	int		state;
 
-	ft_find_path(envp);
+	if (argc != 5)
+		ft_print_err("Please check the arguments.", EXIT_FAILURE);
+	if (!argv[1])
+		ft_print_err(strerror(22), 22); 
 	infile_fd = open(argv[1], O_RDONLY);
+	if (infile_fd == -1)
+		ft_print_err(NULL, errno);
 	outfile_fd = open(argv[argc - 1], O_WRONLY | O_TRUNC | O_CREAT, 0644);
-	pipex(argv, envp, infile_fd, outfile_fd);
-	exit(0);
+	if (outfile_fd == -1)
+		ft_print_err(NULL, errno);
+	state = pipex(argv, envp, infile_fd, outfile_fd);
+	if (state)
+		exit(state);
+	exit(EXIT_SUCCESS);
 }
