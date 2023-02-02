@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/30 15:39:27 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/01/30 18:21:07 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/02/02 16:22:58 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex.h"
@@ -30,36 +30,43 @@ char	**ft_add_null_cmd(char **cmd)
 	return (new_cmd);
 }
 
-char	**ft_find_path(char *envp[])
+void	ft_find_path(t_info *info)
 {
-	char	**path;
 	int		i;
 
 	i = 0;
-	path = NULL;
-	while (envp[i])
+	while (info->envp[i])
 	{
-		if (!ft_strncmp(envp[i], "PATH=", 5))
-			path = ft_split(ft_strchr(envp[i], '/'), ':');
+		if (!ft_strncmp(info->envp[i], "PATH=", 5))
+			info->path = ft_split(ft_strchr(info->envp[i], '/'), ':');
 		i++;
 	}
-	return (path);
 }
 
-char	*ft_find_file(char **path, char *file)
+void	ft_find_file(t_info *info, char *file)
 {
-	char	*filepath;
+	int		is_find_file;
 	int		i;
 
 	i = 0;
-	while (path[i])
+	is_find_file = 0;
+	while (info->path[i])
 	{
-		filepath = ft_strjoin(path[i], ft_strjoin("/", file));
-		if (!access(filepath, F_OK))
-			return (filepath);
+		info->filepath = ft_strjoin(info->path[i], ft_strjoin("/", file));
+		if (!access(info->filepath, F_OK))
+		{
+			is_find_file = 1;
+			break ;
+		}
 		i++;
 	}
-	return (NULL);
+	if (!is_find_file)
+	{
+		write(2, file, ft_strlen(file));
+		write(2, " : command not found", 20);
+		write(2, "\n", 1);
+		exit(127);
+	}
 }
 
 char	**ft_get_cmd(char *cmd)
@@ -70,19 +77,11 @@ char	**ft_get_cmd(char *cmd)
 	return (s_cmd);
 }
 
-int	ft_execve(char *filepath, char *argv[], char *envp[])
+void	ft_execve(char *filepath, char **cmd, char *envp[])
 {
-	if (execve(filepath, argv, envp) == -1)
+	if (execve(filepath, cmd, envp) == -1)
 	{
-		if (errno == 14)
-		{
-			write(2, argv[0], ft_strlen(argv[0]));
-			write(2, " : command not found", 20);
-			write(2, "\n", 1);
-		}
-		else
-			perror(NULL);
+		perror(NULL);
 		exit(errno);
 	}
-	exit(EXIT_FAILURE);
 }

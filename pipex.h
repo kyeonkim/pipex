@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/30 15:03:53 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/01/30 17:51:42 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/02/02 16:36:30 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef PIPEX_H
@@ -22,9 +22,22 @@
 # define IN 0
 # define OUT 1
 
+typedef struct s_info {
+	int		argc;
+	char	**argv;
+	char	**envp;
+	char	**cmd;
+	char	**path;
+	char	*filepath;
+	int		in_fd;
+	int		out_fd;
+	int		filedes[2];
+}	t_info;
 char	**ft_add_null_cmd(char **cmd);
-char	**ft_find_path(char *envp[]);
-char	*ft_find_file(char **path, char *file);
+void	ft_find_path(t_info *info);
+void	ft_find_file(t_info *info, char *file);
 char	**ft_get_cmd(char *cmd);
-int	ft_execve(char *filepath, char *argv[], char *envp[]);
+void	ft_execve(char *filepath, char *argv[], char *envp[]);
+void	ft_print_err(const char *str, int errnum);
+void	ft_init_info(t_info *info, int argc, char *argv[], char *envp[]);
 #endif

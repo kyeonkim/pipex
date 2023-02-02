@@ -6,77 +6,81 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/25 20:03:24 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/01/30 18:12:15 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/02/02 16:37:05 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex.h"
 
-static int	ft_child(int filedes[], char *command, char *envp[])
+static int	ft_check_full_path(t_info *info, char *full_path)
+{
+	if (!access(full_path, F_OK))
+	{
+		info->filepath = full_path;
+		return (1);
+	}
+	else
+		return (0);
+}
+
+static void	ft_child(t_info *info)
 {
 	char	**cmd;
 
-	dup2(filedes[OUT], STDOUT_FILENO);
-	close(filedes[IN]);
-	close(filedes[OUT]);
-	cmd = ft_get_cmd(command);
-	return (ft_execve(ft_find_file(ft_find_path(envp), cmd[0]), cmd, envp));
+	dup2(info->filedes[OUT], STDOUT_FILENO);
+	close(info->filedes[IN]);
+	close(info->filedes[OUT]);
+	cmd = ft_get_cmd(info->argv[2]);
+	if (!ft_check_full_path(info, cmd[0]))
+		ft_find_file(info, cmd[0]);
+	ft_execve(info->filepath, cmd, info->envp);
 }
 
-static int	ft_parent(int filedes[], char *command, char *envp[], int out_fd)
+static void	ft_parent(t_info *info)
 {
 	char	**cmd;
 
-	dup2(filedes[IN], STDIN_FILENO);
-	dup2(out_fd, STDOUT_FILENO);
-	close(filedes[IN]);
-	close(filedes[OUT]);
-	close(out_fd);
-	cmd = ft_get_cmd(command);
-	return (ft_execve(ft_find_file(ft_find_path(envp), cmd[0]), cmd, envp));
+	dup2(info->filedes[IN], STDIN_FILENO);
+	dup2(info->out_fd, STDOUT_FILENO);
+	close(info->filedes[IN]);
+	close(info->filedes[OUT]);
+	close(info->out_fd);
+	cmd = ft_get_cmd(info->argv[3]);
+	if (!ft_check_full_path(info, cmd[0]))
+		ft_find_file(info, cmd[0]);
+	ft_execve(info->filepath, cmd, info->envp);
 }
 
-static int	pipex(char *argv[], char *envp[], int in_fd, int out_fd)
+static void	pipex(t_info *info)
 {
-	int		filedes[2];
 	pid_t	childpid;
 
-	dup2(in_fd, STDIN_FILENO);
-	close(in_fd);
-	pipe(filedes);
+	dup2(info->in_fd, STDIN_FILENO);
+	close(info->in_fd);
+	pipe(info->filedes);
 	childpid = fork();
 	if (childpid == 0)
-		return (ft_child(filedes, argv[2], envp));
+		ft_child(info);
 	else
 	{
-		wait(0);
-		return (ft_parent(filedes, argv[3], envp, out_fd));
+		waitpid(childpid, 0, WNOHANG);
+		ft_parent(info);
 	}
-}
-
-static int	ft_print_err(const char *str, int errnum)
-{
-	perror(str);
-	exit(errnum);
 }
 
 int	main(int argc, char *argv[], char *envp[])
 {
-	int		infile_fd;
-	int		outfile_fd;
-	int		state;
+	t_info info;
 
 	if (argc != 5)
 		ft_print_err("Please check the arguments.", EXIT_FAILURE);
-	if (!argv[1])
-		ft_print_err(strerror(22), 22); 
-	infile_fd = open(argv[1], O_RDONLY);
-	if (infile_fd == -1)
+	ft_init_info(&info, argc, argv, envp);
+	info.in_fd = open(argv[1], O_RDONLY);
+	if  (info.in_fd == -1)
 		ft_print_err(NULL, errno);
-	outfile_fd = open(argv[argc - 1], O_WRONLY | O_TRUNC | O_CREAT, 0644);
-	if (outfile_fd == -1)
+	info.out_fd = open(argv[argc - 1], O_WRONLY | O_TRUNC | O_CREAT, 0644);
+	if (info.out_fd == -1)
 		ft_print_err(NULL, errno);
-	state = pipex(argv, envp, infile_fd, outfile_fd);
-	if (state)
-		exit(state);
+	ft_find_path(&info);
+	pipex(&info);
 	exit(EXIT_SUCCESS);
 }
