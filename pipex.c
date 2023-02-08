@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/25 20:03:24 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/02/02 16:37:05 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/02/08 13:13:16 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex.h"
@@ -69,13 +69,13 @@ static void	pipex(t_info *info)
 
 int	main(int argc, char *argv[], char *envp[])
 {
-	t_info info;
+	t_info	info;
 
 	if (argc != 5)
 		ft_print_err("Please check the arguments.", EXIT_FAILURE);
 	ft_init_info(&info, argc, argv, envp);
 	info.in_fd = open(argv[1], O_RDONLY);
-	if  (info.in_fd == -1)
+	if (info.in_fd == -1)
 		ft_print_err(NULL, errno);
 	info.out_fd = open(argv[argc - 1], O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	if (info.out_fd == -1)

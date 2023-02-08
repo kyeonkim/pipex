@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/02 16:31:53 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/02/02 16:35:48 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/02/08 13:13:26 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex.h"
@@ -28,4 +28,3 @@ void	ft_init_info(t_info *info, int argc, char *argv[], char *envp[])
 	info->in_fd = -1;
 	info->out_fd = -1;
 }
-
