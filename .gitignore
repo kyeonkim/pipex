@@ -3,3 +3,4 @@ a.out.*
 study/
 infile
 outfile
+main.c
