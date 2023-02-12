@@ -3,7 +3,7 @@ LIBFT = ./libft/libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 LIBFT_DIR = libft
-SRCS = pipex.c pipex_utils.c pipex_init_or_err.c
+SRCS = pipex.c pipex_utils.c pipex_init_and_check.c
 OBJS = $(SRCS:.c=.o)
 
 $(NAME) : $(LIBFT) $(OBJS)
