@@ -4,7 +4,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 LIBFT_DIR = libft
 SRCS = pipex.c pipex_utils.c pipex_init_and_check.c
-BONUS = pipex_bonus.c pipex_utils_bonus.c pipex_init_and_check_bonus.c
+BONUS = pipex_bonus.c pipex_utils_bonus.c pipex_init_and_check_bonus.c\
+		get_next_line.c get_next_line_utils.c
 OBJS = $(SRCS:.c=.o)
 OBJS_BONUS = $(BONUS:.c=.o)
 
