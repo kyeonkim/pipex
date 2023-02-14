@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/02 16:31:53 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/02/12 19:36:34 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/02/14 15:26:16 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex_bonus.h"
@@ -22,9 +22,9 @@ void	ft_here_doc(t_info *info, char *limiter)
 	info->in_fd = open("temp_file", O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	while (1)
 	{
-		ft_printf("heredoc> ");
+		ft_printf("> ");
 		str = get_next_line(STDIN_FILENO);
-		if (!ft_strncmp(str, limiter, ft_strlen(str) - 1))
+		if (!str || !ft_strncmp(str, limiter, ft_strlen(str) - 1))
 			break ;
 		write(info->in_fd, str, ft_strlen(str));
 		free(str);

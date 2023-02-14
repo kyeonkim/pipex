@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/25 20:03:24 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/02/12 19:37:18 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/02/14 14:58:10 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex_bonus.h"
@@ -16,7 +16,10 @@ static void	ft_end_cmd(t_info *info)
 	const char	*outfile = info->argv[info->argc - 1];
 	char		**cmd;
 
-	info->out_fd = open(outfile, O_WRONLY | O_TRUNC | O_CREAT, 0644);
+	if (info->isuse_here_doc)
+		info->out_fd = open(outfile, O_WRONLY | O_APPEND | O_CREAT, 0644);
+	else
+		info->out_fd = open(outfile, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	if (info->out_fd == -1)
 		ft_print_err(NULL, errno);
 	dup2(info->prev_pipe_fd, STDIN_FILENO);
