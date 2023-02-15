@@ -24,7 +24,7 @@ void	ft_here_doc(t_info *info, char *limiter)
 	{
 		ft_printf("> ");
 		str = get_next_line(STDIN_FILENO);
-		if (!str || !ft_strncmp(str, limiter, ft_strlen(str) - 1))
+		if (!str || !ft_strncmp(str, limiter, ft_strlen(limiter)))
 			break ;
 		write(info->in_fd, str, ft_strlen(str));
 		free(str);

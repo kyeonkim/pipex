@@ -103,7 +103,7 @@ int	main(int argc, char *argv[], char *envp[])
 	ft_init_info(&info, argc, argv, envp);
 	ft_find_path(&info);
 	if (!ft_strncmp(info.argv[1], "here_doc", 8))
-		ft_here_doc(&info, info.argv[2]);
+		ft_here_doc(&info, ft_strjoin(info.argv[2], "\n"));
 	else
 		info.infile = info.argv[1];
 	pipex(&info, info.cmd_cnt);
