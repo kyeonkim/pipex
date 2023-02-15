@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/25 20:03:24 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/02/12 15:55:25 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/02/15 14:56:33 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "pipex.h"
@@ -35,7 +35,7 @@ static void	ft_cmd(t_info *info)
 
 	info->in_fd = open(info->argv[1], O_RDONLY);
 	if (info->in_fd == -1)
-		ft_print_err(NULL, errno);
+		ft_print_err(info->argv[1], errno);
 	dup2(info->in_fd, STDIN_FILENO);
 	dup2(info->filedes[OUT], STDOUT_FILENO);
 	close(info->in_fd);
